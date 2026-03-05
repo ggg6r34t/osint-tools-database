@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OSINT Tools Database
+
+A Next.js + TypeScript app for browsing and searching publicly accessible OSINT resources by category.
+
+## Features
+
+- Shows a curated list of OSINT tools grouped by category (identity, social, breach, corporate, geolocation, etc.).
+- Lets users switch categories and inspect tool descriptions.
+- Supports global search across all tools by name and description.
+- Displays access tier labels (for example: `Free`, `Freemium`, `Paid`, `Free / CLI`).
+- Includes access-tier filtering for category and search views.
+- Uses reusable typed UI components for tabs, filters, and tool cards.
+
+## Tech stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4 (base setup present)
+
+## Project Structure
+
+- `app/page.tsx`: Main client page (search, filtering, category selection, rendering results)
+- `components/AccessFilter.tsx`: Access-tier filter controls
+- `components/CategoryTab.tsx`: Category tab button
+- `components/ToolCard.tsx`: Individual tool card/link UI
+- `data/categories.ts`: OSINT categories and tool dataset
+- `lib/style.ts`: Shared style helpers/constants (`TOTAL_TOOLS`, access badge styles)
+- `app/layout.tsx`: Root layout and page metadata
+- `app/globals.css`: Global styles/theme variables
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Run in development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Type Check
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx tsc --noEmit
+```
 
-## Deploy on Vercel
+## Editing the Dataset
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To add, remove, or update tools, edit `data/categories.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each tool entry follows this shape:
+
+```ts
+{
+  name: string;
+  url: string;
+  desc: string;
+  access: string;
+}
+```
+
+Each category includes:
+
+```ts
+{
+  id: string;
+  icon: string;
+  title: string;
+  color: string;
+  description: string;
+  tools: Tool[];
+}
+```
+
+## Notes
+
+- This repository is a reference UI and data list; it does not perform automated collection or scanning.
+- Use all resources responsibly and in compliance with local laws, platform terms, and ethical OSINT practices.
