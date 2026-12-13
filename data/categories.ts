@@ -14,6 +14,7 @@ export const categories = [
       { name: "Epieos", url: "https://epieos.com", desc: "Email and phone OSINT — reveals linked services (Google, Apple, etc.)", access: "Freemium" },
       { name: "Skymem", url: "https://www.skymem.info", desc: "Email address search across organizational domains", access: "Free" },
       { name: "OSINT Industries", url: "https://www.osint.industries", desc: "All-in-one investigation platform — email, phone, username lookups with enriched profiles", access: "Paid" },
+      { name: "UserSearch", url: "https://usersearch.com/", desc: "Username, email and phone research with integrated premium data sources. Some username checks need no account; full access requires an account and premium data is paid.", access: "Freemium" },
       { name: "X-Ray Contact", url: "https://x-ray.contact", desc: "People identification via email, phone, username, or image upload across public data", access: "Freemium" },
       { name: "MOSINT", url: "https://github.com/alpkeskin/mosint", desc: "Automated email OSINT — validates emails, finds breaches, social accounts, and related domains", access: "Free / CLI" },
       { name: "theHarvester", url: "https://github.com/laramies/theHarvester", desc: "Gather emails, names, subdomains, and IPs from public sources for a target domain", access: "Free / CLI" },
